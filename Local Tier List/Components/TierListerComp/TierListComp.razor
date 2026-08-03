@@ -489,7 +489,7 @@
 			{
 				Logger.LogInformation(item.name);
 				}*/
-									Logger.LogInformation(selecitem.parent.items.Contains(selecitem).ToString());
+																		Logger.LogInformation(selecitem.parent.items.Contains(selecitem).ToString());
 			selecitem.name = GetUniqueName(selecitem, selecitem.name);
 		}
 		selecitem = null;
@@ -539,14 +539,27 @@
 				{
 					var tag = term[1..^1];
 
-					match = item.tags.Any(t =>
+					if (item == null || item.tags == null)
+					{
+						match = false;
+					}
+					else
+					{
+						match = item.tags.Any(t =>
 						t.Contains(tag, StringComparison.OrdinalIgnoreCase));
+					}
+
 				}
 				else
 				{
-					match = item.name.Contains(
-						term,
-						StringComparison.OrdinalIgnoreCase);
+					if (item == null || item.name == null)
+					{
+						match = false;
+					}
+					else
+					{
+						match = item.name.Contains(term, StringComparison.OrdinalIgnoreCase);
+					}
 				}
 
 				if (negate)
@@ -684,15 +697,15 @@
 			var OverTier = selected.tiers[overtier];
 			if (over != null)
 			{
-				if (over == dragged && over.parent != OverTier) // fallback
+				if (over.parent != OverTier) // fallback
 				{
-					Logger.LogInformation("Unrecognised OverItem Fallback DragDrop");
-					dragged.parent = OverTier;
-					OverTier.Add(dragged);
-					if (DragDropApi<TierItem>.GetDragged() == dragged)
-						DragDropApi<TierItem>.GetDraggedList()!.Remove(dragged);
-					UpdateModified(dragged);
-					DragDropApi<TierItem>.StopDrag(DragDropBehaviour.Cancel);
+						Logger.LogInformation("Parent mismatch - Tier based DragDrop");
+						dragged.parent = OverTier;
+						OverTier.Add(dragged);
+						if (DragDropApi<TierItem>.GetDragged() == dragged)
+							DragDropApi<TierItem>.GetDraggedList()!.Remove(dragged);
+						UpdateModified(dragged);
+						DragDropApi<TierItem>.StopDrag(DragDropBehaviour.Cancel);
 				}//*/
 				else
 				{
