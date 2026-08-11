@@ -241,11 +241,11 @@
 	}
 
 	// -------- SNACK MESSAGES
-	void SnackAlert(string message)
+	public void SnackAlert(string message)
 	{
 		Snackbar.Add(message, Severity.Info);
 	}
-	void SnackError(string message)
+	public void SnackError(string message)
 	{
 		Snackbar.Add(message, Severity.Error);
 	}

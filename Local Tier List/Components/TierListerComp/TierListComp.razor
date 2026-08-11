@@ -711,18 +711,14 @@
 				{
 					Logger.LogInformation("Regular tieritem DragDrop!");
 					var result = await Task.Run(() => DragDropApi<TierItem>.StopDrag(DragDropBehaviour.Insert));
-					if (!result) Logger.LogInformation("DragDop Failed: Recognised items, but failed operation");
+					if (!result) Logger.LogInformation("DragDrop Failed: Recognised items, but failed operation");
 					else
 					{
-						var temp3 = dragged.parent;
 						dragged.parent = over.parent;
-						over.parent = temp3;
 					}
 					UpdateModified(dragged);
 					UpdateModified(over);
 				}
-
-
 			}
 			else
 			{
@@ -764,7 +760,7 @@
 		{
 			Logger.LogInformation("DragDrop Failed: Couldn't recognise Overtier nor Over item");
 		}
-		await Task.Run(() => TrySave());
+		await TrySave();
 		if (mobile)
 		{
 			if (DragDropApi<TierItem>.GetOver() != null)
