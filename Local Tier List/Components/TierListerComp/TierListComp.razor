@@ -91,6 +91,7 @@
 									OnItemOver="() => DragDropApi<TierItem>.OverHere(pair.Value.items, idx)"
 									OnItemOut="DragDropApi<TierItem>.OuttaHere"
 									Showcase="@(showcase && DragDropApi<TierItem>.GetDragged() == null)"
+									NoInteraction="@Locked"
 								></TierItemComp>
 							}
 							@*@</Virtualize>*@
@@ -98,11 +99,11 @@
 							{
 								if (minimal)
 								{
-									<h5 class="clickable p-0 m-1 justify-content-center rounded px-auto text-center d-flex flex-column template tieritemsmall" style="@(GlobalStyleFunctions.GetItemFontSize("New Item", 0.7, true))" @onclick="() => Add(pair.Key)"> New Item </h5>
+									<h5 class="clickable p-0 m-1 justify-content-center rounded px-auto text-center user-select-none d-flex flex-column template tieritemsmall" style="@(GlobalStyleFunctions.GetItemFontSize("New Item", 0.7, true))" @onclick="() => Add(pair.Key)"> New Item </h5>
 								}
 								else
 								{
-									<h5 class="clickable p-0 m-1 justify-content-center py-auto rounded text-center my-auto d-flex flex-column template tieritem" style="@(GlobalStyleFunctions.GetItemFontSize("New Item", 1, true))" @onclick="() => Add(pair.Key)"> New Item </h5>
+									<h5 class="clickable p-0 m-1 justify-content-center py-auto rounded text-center user-select-none my-auto d-flex flex-column template tieritem" style="@(GlobalStyleFunctions.GetItemFontSize("New Item", 1, true))" @onclick="() => Add(pair.Key)"> New Item </h5>
 								}
 							}
 						</div>
@@ -328,6 +329,8 @@
 	public bool minimal { get; set; }
 	[Parameter]
 	public bool NoImg { get; set; }
+	[Parameter]
+	public bool Locked { get; set; }
 
 	string filter = "";
 	string temptiername = "";
@@ -347,6 +350,14 @@
 	protected override async Task OnInitializedAsync()
 	{
 		mobile = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS();
+	}
+
+	protected override async Task OnParametersSetAsync()
+	{
+		if (Locked)
+		{
+			showcase = true;
+		}
 	}
 
 	protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -489,7 +500,7 @@
 			{
 				Logger.LogInformation(item.name);
 				}*/
-																		Logger.LogInformation(selecitem.parent.items.Contains(selecitem).ToString());
+			Logger.LogInformation(selecitem.parent.items.Contains(selecitem).ToString());
 			selecitem.name = GetUniqueName(selecitem, selecitem.name);
 		}
 		selecitem = null;

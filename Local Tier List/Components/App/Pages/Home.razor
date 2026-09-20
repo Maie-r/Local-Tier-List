@@ -89,9 +89,18 @@
 					Text Only
 				</label>
 			</div>
+
+			
+			<div class="form-check form-switch">
+				<input class="form-check-input" type="checkbox" id="lockform"
+					   @onchange="() => Toggle(ref Locked)">
+				<label class="form-check-label" for="lockform">
+					<MudIcon Icon="@Icons.Material.Filled.Lock" />
+				</label>
+			</div>
 		</div>
 
-		<TierListComp selected="selected" tl="TierService.tl" showcase="showcase" minimal="minimal" NoImg="NoImg"
+		<TierListComp selected="selected" tl="TierService.tl" showcase="showcase" minimal="minimal" NoImg="NoImg" Locked="Locked"
 		OnExport="@(() => SnackAlert("Exported Tierlist copied to clipboard"))" 
 		OnError="@((e) => SnackError(e))"
 		OnLoaded="@(async (e) => await UILoaded(e))" OnLoadingStart="@(async (e) => await UILoading(e))"
@@ -134,7 +143,7 @@
 	TLFolder CurrentFolder;
 	TierList? selected;
 
-	bool mobile, minimal, NoImg, editTierlists;
+	bool mobile, minimal, NoImg, editTierlists, Locked;
 	bool showcase = true;
 
 	IOModalType CurrentModal = IOModalType.None;

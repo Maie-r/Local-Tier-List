@@ -75,7 +75,7 @@ else
 	else
 	{
 		@* WORKS ON DESKTOP *@
-		<a class="clickable draggable" draggable="true" @ondragover="OverHere" @ondragleave="OuttaHere" @onmousedown="(e) => StartDrag(e)" @ondragend="StopDrag">
+		<a class="clickable draggable" draggable="@(!NoInteraction)" @ondragover="OverHere" @ondragleave="OuttaHere" @onmousedown="(e) => StartDrag(e)" @ondragend="StopDrag">
 			@if (Showcase && !dragging)
 			{
 				<MudTooltip class="col-2" Color="Color.Transparent">
